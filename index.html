@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolusi Spotify — Linimasa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  :root{
+    --bg: #0d1210;
+    --bg-panel: #141a17;
+    --ink: #eef3ee;
+    --ink-dim: #9fb0a6;
+    --accent: #1ed760;
+    --accent-dim: #163f28;
+    --line: #223028;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Ambient waveform backdrop */
+  .waveform{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    padding:0 4px;
+    opacity:0.06;
+    pointer-events:none;
+    z-index:0;
+  }
+  .waveform span{
+    flex:1;
+    background:var(--accent);
+    animation:pulse 3.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{transform:scaleY(0.3);}
+    50%{transform:scaleY(1);}
+  }
+
+  header{
+    position:relative;
+    z-index:1;
+    padding:64px 24px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(32px,7vw,58px);
+    line-height:1.05;
+    margin:0 0 14px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .subtitle{
+    color:var(--ink-dim);
+    font-size:15px;
+    max-width:480px;
+    margin:0 auto;
+    line-height:1.6;
+  }
+
+  main{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:56px 20px 100px;
+  }
+
+  .rail{
+    position:relative;
+    padding-left:28px;
+  }
+  .rail::before{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--accent), var(--line) 90%);
+  }
+
+  .entry{
+    position:relative;
+    padding-bottom:38px;
+  }
+  .entry:last-child{padding-bottom:0;}
+
+  .dot{
+    position:absolute;
+    left:-28px;
+    top:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--accent);
+  }
+  .entry.major .dot{
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-dim);
+  }
+
+  .year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--accent);
+    font-weight:700;
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:17px;
+    font-weight:600;
+  }
+  .card p{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-dim);
+  }
+  .tag{
+    display:inline-block;
+    margin-top:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-dim);
+    padding:3px 8px;
+    border-radius:4px;
+  }
+
+  footer{
+    position:relative;
+    z-index:1;
+    border-top:1px solid var(--line);
+    padding:28px 24px 40px;
+    text-align:center;
+  }
+  footer p{
+    color:var(--ink-dim);
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+    margin:0;
+  }
+
+  @media (max-width:480px){
+    header{padding:48px 18px 32px;}
+    main{padding:40px 14px 80px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="waveform" id="waveform"></div>
+
+<header>
+  <div class="eyebrow">Kegiatan Mandiri · Aplikasi Hiburan</div>
+  <h1>Evolusi <em>Spotify</em><br>dari Waktu ke Waktu</h1>
+  <p class="subtitle">Linimasa perubahan fitur dan program Spotify sejak didirikan hingga menjadi platform streaming musik terbesar di dunia.</p>
+</header>
+
+<main>
+  <div class="rail">
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2006</div>
+      <div class="card">
+        <h3>Spotify Didirikan</h3>
+        <p>Daniel Ek dan Martin Lorentzon mendirikan Spotify di Swedia sebagai solusi legal atas maraknya pembajakan musik digital.</p>
+        <span class="tag">Awal Mula</span>
+      </div>
+    </div>
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2008</div>
+      <div class="card">
+        <h3>Peluncuran Resmi</h3>
+        <p>Produk diluncurkan dengan model gratis berbasis undangan dan versi berlangganan. Aplikasi desktop dibangun dengan teknologi peer-to-peer agar terasa cepat, menyaingi kecepatan file bajakan.</p>
+        <span class="tag">Program Rilis</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2009</div>
+      <div class="card">
+        <h3>Aplikasi Mobile Pertama</h3>
+        <p>Spotify merilis aplikasi untuk perangkat mobile, menjadi salah satu aplikasi awal di Apple App Store.</p>
+      </div>
+    </div>
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2011</div>
+      <div class="card">
+        <h3>Ekspansi ke Amerika Serikat</h3>
+        <p>Spotify resmi masuk pasar AS dengan uji coba gratis enam bulan untuk layanan premium, sekaligus menjalin kemitraan dengan Facebook untuk fitur berbagi dengar musik secara real-time.</p>
+        <span class="tag">Perubahan Besar</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2012</div>
+      <div class="card">
+        <h3>Web Player & Fitur Sosial</h3>
+        <p>Pemutar berbasis web diluncurkan, dilengkapi fitur "Follow", "Discover", dan "Collection" untuk menemukan musik baru.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2014</div>
+      <div class="card">
+        <h3>Migrasi Arsitektur & Paket Baru</h3>
+        <p>Spotify meninggalkan sistem peer-to-peer dan beralih penuh ke server. Paket Student dan Family mulai ditawarkan.</p>
+      </div>
+    </div>
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2015</div>
+      <div class="card">
+        <h3>Era Personalisasi Dimulai</h3>
+        <p>Fitur Discover Weekly diluncurkan menggunakan algoritma rekomendasi personal. Spotify Running dan Car View juga hadir untuk memperluas konteks penggunaan sehari-hari.</p>
+        <span class="tag">Analisis Data Pengguna</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2016</div>
+      <div class="card">
+        <h3>Release Radar & Daily Mixes</h3>
+        <p>Fitur rekomendasi otomatis semakin diperluas berdasarkan riwayat dan pola mendengarkan pengguna.</p>
+      </div>
+    </div>
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2018</div>
+      <div class="card">
+        <h3>Podcast Masuk ke Spotify</h3>
+        <p>Spotify mulai bertransformasi dari sekadar aplikasi musik menjadi platform audio secara umum dengan menghadirkan konten podcast.</p>
+        <span class="tag">Perluasan Fungsi</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2019</div>
+      <div class="card">
+        <h3>Spotify Kids & Canvas</h3>
+        <p>Aplikasi khusus anak diluncurkan, bersamaan dengan fitur Canvas berupa loop video pendek pada lagu.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="dot"></div>
+      <div class="year">2020</div>
+      <div class="card">
+        <h3>Group Session & Wrapped Membesar</h3>
+        <p>Fitur mendengarkan bersama teman secara sinkron dirilis, sementara laporan tahunan "Spotify Wrapped" menjadi tren tahunan yang dinanti pengguna.</p>
+      </div>
+    </div>
+
+    <div class="entry major">
+      <div class="dot"></div>
+      <div class="year">2021 – Sekarang</div>
+      <div class="card">
+        <h3>Desain Ulang Menyeluruh</h3>
+        <p>Aplikasi desktop dan web disatukan tampilannya untuk pertama kali. Pembaruan ikon dan antarmuka terus dilakukan secara berkala mengikuti kebutuhan pengguna modern.</p>
+        <span class="tag">Program Versi Terkini</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Sumber: riwayat pembaruan resmi Spotify & arsip fitur 2008–2022</p>
+</footer>
+
+<script>
+  const wf = document.getElementById('waveform');
+  const bars = 80;
+  for(let i=0;i<bars;i++){
+    const span = document.createElement('span');
+    span.style.animationDelay = (Math.random()*3).toFixed(2)+'s';
+    span.style.height = (20+Math.random()*80)+'%';
+    wf.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
